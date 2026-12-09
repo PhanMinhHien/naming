@@ -103,6 +103,15 @@
         align-items: start;
       }
 
+      /* Banner mode: stack Generator Details and Generated Result */
+      .layout.banner-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .layout.banner-layout .result-card {
+        position: static;
+        width: 100%;
+      }
       /* CARDS */
 
       .card {
@@ -696,6 +705,307 @@
       #fsOtherSubPage {
         width: 100%;
       }
+      /* BANNER GENERATOR */
+      .banner-vendors {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 7px;
+        min-height: 44px;
+        padding: 8px;
+        border: 1px solid #294568;
+        border-radius: 8px;
+        background: #0d1a2c;
+      }
+
+      .banner-vendors input {
+        flex: 1;
+        min-width: 150px;
+        width: auto;
+        border: 0;
+        outline: none;
+        background: transparent;
+        color: var(--text);
+      }
+
+      .banner-vendor-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 5px;
+        background: #1d4ed8;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .banner-vendor-pill button {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      .banner-vendor-options {
+        position: relative;
+        z-index: 5;
+        max-height: 190px;
+        overflow-y: auto;
+        margin-top: 5px;
+        border: 1px solid #294568;
+        border-radius: 7px;
+        background: #111e32;
+      }
+
+      .banner-vendor-option {
+        padding: 9px 12px;
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .banner-vendor-option:hover {
+        background: #1d3555;
+      }
+
+      .banner-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin-top: 16px;
+      }
+
+      .banner-table {
+        width: 100%;
+        min-width: 650px;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+
+      .banner-table th,
+      .banner-table td {
+        padding: 10px;
+        border: 1px solid #294568;
+        text-align: left;
+        vertical-align: middle;
+      }
+
+      .banner-table th {
+        background: #162943;
+        color: #93c5fd;
+      }
+
+      .banner-table td {
+        color: var(--text);
+        overflow-wrap: anywhere;
+      }
+
+      .banner-table tr:nth-child(even) {
+        background: #0d1a2c;
+      }
+
+      .banner-table .banner-copy-row {
+        padding: 7px 10px;
+        border: 0;
+        border-radius: 5px;
+        background: #2563eb;
+        color: #fff;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .banner-result-actions {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 14px;
+      }
+
+      /* MULTIPLE SIZE & POSITION */
+
+      .banner-multi-toggle {
+        padding: 16px;
+        border: 1px solid #294568;
+        border-radius: 9px;
+        background: #0d1a2c;
+      }
+
+      .banner-checkbox-label {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        cursor: pointer;
+        color: #d5e4f8;
+      }
+
+      .banner-checkbox-label input {
+        width: 17px;
+        height: 17px;
+        margin: 0;
+        accent-color: #3b82f6;
+        cursor: pointer;
+      }
+
+      .banner-multi-help {
+        margin: 12px 0 0;
+        color: #91a4c0;
+        font-size: 11px;
+        line-height: 1.7;
+      }
+
+      .banner-multi-heading {
+        margin-bottom: 14px;
+        color: #93c5fd;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+      }
+
+      .banner-multi-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .banner-position-group {
+        min-width: 0;
+        padding: 14px;
+        border: 1px solid #294568;
+        border-radius: 8px;
+        background: #0d1a2c;
+      }
+
+      .banner-position-title {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        margin-bottom: 12px;
+        color: #d5e4f8;
+        font-size: 11px;
+        font-weight: 750;
+        overflow-wrap: anywhere;
+      }
+
+      .banner-position-title input,
+      .banner-size-option input {
+        width: 16px;
+        height: 16px;
+        min-width: 16px;
+        margin: 0;
+        accent-color: #3b82f6;
+        cursor: pointer;
+      }
+
+      .banner-size-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        padding-left: 25px;
+      }
+
+      .banner-size-option {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 9px;
+        border: 1px solid #345078;
+        border-radius: 5px;
+        background: #14243b;
+        color: #c5d7ef;
+        font-size: 10px;
+        cursor: pointer;
+      }
+
+      .banner-size-option:has(input:checked) {
+        border-color: #3b82f6;
+        background: #172d4b;
+        color: #93c5fd;
+      }
+
+      @media (max-width: 700px) {
+        .banner-multi-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .banner-multi-picker {
+        padding: 18px;
+        margin-top: 14px;
+        border: 1px solid #345078;
+        background: #111e32;
+        display: grid;
+        gap: 16px;
+      }
+
+      .banner-multi-size-choices {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 8px;
+      }
+
+      .banner-multi-size-option {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px;
+        border: 1px solid #345078;
+        background: #172d4b;
+        color: #d5e4f8;
+        cursor: pointer;
+        justify-content: flex-start;
+      }
+
+      .banner-multi-size-option input {
+        width: auto;
+        margin: 0;
+      }
+
+      .banner-multi-placeholder {
+        color: #91a4c0;
+        font-size: 11px;
+        padding: 10px 0;
+      }
+
+      .banner-multi-group {
+        padding: 14px;
+        margin-bottom: 10px;
+        border: 1px solid #345078;
+        background: #14243b;
+      }
+
+      .banner-multi-group-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        color: #d5e4f8;
+        font-weight: 700;
+      }
+
+      .banner-multi-size-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 10px;
+        margin: 3px;
+        background: #203b60;
+        color: #bfdbfe;
+        font-size: 11px;
+      }
+
+      .banner-multi-size-pill button,
+      .banner-multi-remove {
+        min-height: auto;
+        padding: 0;
+        background: none;
+        color: #93c5fd;
+        font-size: 14px;
+      }
+      #marketoLookup[hidden] {
+  display: none !important;
+}
     </style>
   </head>
   <body>
@@ -704,9 +1014,9 @@
         <span class="eyebrow">ALSO · MARKETING TOOLS</span>
         <h1>Naming Convention Generator</h1>
         <p class="subtitle">
-          Generate naming conventions for Marketo and FirstSpirit. Each
-          generator follows its own naming format and keeps its settings
-          independent.
+          Generate naming conventions for Marketo, FirstSpirit, and Banner &
+          Graphics. Each generator follows its own naming format and keeps its
+          settings independent.
         </p>
       </header>
 
@@ -727,6 +1037,9 @@
             </button>
             <button type="button" class="generator-tab" data-mode="firstspirit">
               FirstSpirit Content
+            </button>
+            <button type="button" class="generator-tab" data-mode="banner">
+              Banner & Graphics
             </button>
           </div>
 
@@ -1412,6 +1725,250 @@
               </div>
             </div>
           </div>
+          <div id="bannerPanel" class="mode-panel" hidden>
+            <div class="form-grid">
+              <!-- Vendors -->
+              <div class="field full">
+                <label
+                  >Select Vendors <span class="hint">* Maximum 4</span></label
+                >
+
+                <div id="bannerVendors" class="banner-vendors">
+                  <input
+                    type="text"
+                    id="bannerVendorInput"
+                    placeholder="Start typing to search vendors..."
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div
+                  id="bannerVendorOptions"
+                  class="banner-vendor-options"
+                  hidden
+                ></div>
+                <div class="error" id="bannerErrorVendors"></div>
+              </div>
+
+              <!-- Campaign Name -->
+              <div class="field">
+                <label for="bannerCampaignName">
+                  Campaign Name <span class="hint">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="bannerCampaignName"
+                  placeholder="e.g. spring sale"
+                />
+                <div class="error" id="bannerErrorCampaignName"></div>
+              </div>
+
+              <!-- Project ID -->
+              <div class="field">
+                <label for="bannerCampaignID">
+                  Project ID / Project Number <span class="hint">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="bannerCampaignID"
+                  placeholder="e.g. IS200401"
+                />
+                <div class="error" id="bannerErrorCampaignID"></div>
+              </div>
+              <!-- Country -->
+              <div class="field">
+                <label for="bannerCountry">
+                  Country <span class="hint">* Select one</span>
+                </label>
+                <select id="bannerCountry" required>
+                  <option value="">Please select a country</option>
+                </select>
+                <div class="error" id="bannerErrorCountry"></div>
+              </div>
+
+              <!-- Language -->
+              <div class="field">
+                <label for="bannerLanguage">
+                  Language <span class="hint">*</span>
+                </label>
+                <select id="bannerLanguage" required disabled>
+                  <option value="">Select a country first</option>
+                </select>
+                <div class="error" id="bannerErrorLanguage"></div>
+              </div>
+
+              <!-- Single Position -->
+              <div class="field banner-single-field" id="bannerSinglePosition">
+                <label for="bannerPosition">
+                  Banner Position <span class="hint">*</span>
+                </label>
+
+                <select id="bannerPosition">
+                  <option value="">Please select</option>
+                  <option value="acmp-dashboard-banner">
+                    acmp-dashboard-banner
+                  </option>
+                  <option value="email-banner">email-banner</option>
+                  <option value="external-display-banner">
+                    external-display-banner
+                  </option>
+                  <option value="shop-basket-banner">shop-basket-banner</option>
+                  <option value="shop-compare-banner">
+                    shop-compare-banner
+                  </option>
+                  <option value="shop-daily-news">shop-daily-news</option>
+                  <option value="shop-dashboard">shop-dashboard</option>
+                  <option value="shop-dashboard-mega">
+                    shop-dashboard-mega
+                  </option>
+                  <option value="shop-dashboard-super">
+                    shop-dashboard-super
+                  </option>
+                  <option value="shop-footer-banner">shop-footer-banner</option>
+                  <option value="shop-layer-banner">shop-layer-banner</option>
+                  <option value="shop-notepad-banner">
+                    shop-notepad-banner
+                  </option>
+                  <option value="shop-order-confirmation-banner">
+                    shop-order-confirmation-banner
+                  </option>
+                  <option value="shop-popup-banner">shop-popup-banner</option>
+                  <option value="shop-product-detail">
+                    shop-product-detail
+                  </option>
+                  <option value="social-banner">social-banner</option>
+                  <option value="today-email-special-banner">
+                    today-email-special-banner
+                  </option>
+                  <option value="today-email-topbanner">
+                    today-email-topbanner
+                  </option>
+                  <option value="website-deals&discoveries-banner">
+                    website-deals&discoveries-banner
+                  </option>
+                  <option value="website-deals&discoveries-teaser-image">
+                    website-deals&discoveries-teaser-image
+                  </option>
+                  <option value="website-deals&discoveries-hero-image">
+                    website-deals&discoveries-hero-image
+                  </option>
+                  <option value="website-homepage-banner">
+                    website-homepage-banner
+                  </option>
+                  <option value="website-otherpage-banner">
+                    website-otherpage-banner
+                  </option>
+                </select>
+
+                <div class="error" id="bannerErrorPosition"></div>
+              </div>
+
+              <!-- Single Size -->
+              <div class="field banner-single-field" id="bannerSingleSize">
+                <label for="bannerSize">
+                  Size <span class="hint">*</span>
+                </label>
+
+                <select id="bannerSize">
+                  <option value="">
+                    Please select a Banner Position first
+                  </option>
+                </select>
+
+                <div class="error" id="bannerErrorSize"></div>
+              </div>
+
+              <!-- Calendar Week -->
+              <div class="field">
+                <label for="bannerCalendarWeek">
+                  Calendar Week <span class="hint">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="bannerCalendarWeek"
+                  placeholder="e.g. 26CW50"
+                />
+                <div class="error" id="bannerErrorCalendarWeek"></div>
+              </div>
+              <!-- Multiple Selection Toggle -->
+              <div class="field full banner-multi-toggle">
+                <label for="bannerMultiMode">
+                  <span>Multiple Size & Position</span>
+                  <span class="hint">Optional</span>
+                </label>
+
+                <label class="banner-checkbox-label">
+                  <input type="checkbox" id="bannerMultiMode" />
+                  Enable multiple Size & Position selection
+                </label>
+
+                <p class="banner-multi-help">
+                  Select multiple positions and sizes to generate several naming
+                  conventions at once. Your selections will be saved for future
+                  use.
+                </p>
+              </div>
+
+<!-- Multiple Selection Area -->
+<div id="bannerMultiOptions" hidden>
+
+  <div id="bannerMultiPicker" class="banner-multi-picker">
+
+    <div class="field">
+      <label for="bannerMultiPositionSelect">
+        Banner Position
+      </label>
+
+      <select id="bannerMultiPositionSelect">
+        <option value="">Please select a Banner Position</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Select Size</label>
+
+      <div
+        id="bannerMultiSizeChoices"
+        class="banner-multi-size-choices"
+      >
+        <div class="banner-multi-placeholder">
+          Please select a Banner Position first.
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="secondary"
+      id="addBannerSelection"
+    >
+      + Add selected sizes
+    </button>
+
+    <div class="error" id="bannerErrorMulti"></div>
+
+  </div>
+
+  <!-- Selected Position + Size -->
+  <div id="bannerMultiSummary" hidden>
+    <div id="bannerMultiSelectedList"></div>
+  </div>
+
+</div>
+
+              <!-- Actions -->
+              <div class="field full">
+                <div class="actions">
+                  <button type="button" class="primary" id="generateBanner">
+                    Generate Names
+                  </button>
+                  <button type="button" class="secondary" id="resetBanner">
+                    Reset
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
           <div class="notes" id="marketoNotes">
             <strong>Marketo Naming Convention:</strong><br />
             [Sales Org]-[Program Code]-[Calendar
@@ -1427,6 +1984,15 @@
             <br />
             Vendor names are converted to lowercase, spaces are removed from the
             campaign name, and Sub Page is optional.
+          </div>
+          <div class="notes" id="bannerNotes" style="display: none">
+            <strong>Banner & Graphics Naming Convention:</strong><br />
+            [Sales Org]_[vendors]_[Calendar Week]_[Language][Campaign]_[Project
+            ID]_[Banner Position]_[Size]
+            <br />
+            Vendor names are converted to lowercase and joined with "&".
+            Campaign names are converted to PascalCase without spaces. Language
+            is automatically determined for each Sales Org.
           </div>
         </section>
 
@@ -1460,9 +2026,28 @@
               Copy Content ID
             </button>
           </div>
+          <div id="bannerResult" class="result" aria-live="polite" hidden>
+            <span class="result-badge">Generated</span>
 
-          <div class="lookup-container">
-            <label for="countryInput">Country / Sales Org</label>
+            <div class="result-country">Banner & Graphics Naming Results</div>
+            <div id="bannerResultMeta" class="result-meta"></div>
+
+            <div class="banner-table-wrap">
+              <table class="banner-table" id="bannerOutputTable">
+                <thead>
+                  <tr>
+                    <th>Language Code</th>
+                    <th>Generated Name</th>
+                    <th>Copy</th>
+                  </tr>
+                </thead>
+                <tbody id="bannerOutputBody"></tbody>
+                <tbody id="bannerOutputBody"></tbody>
+              </table>
+            </div>
+          </div>
+<div class="lookup-container" id="marketoLookup">
+              <label for="countryInput">Country / Sales Org</label>
 
             <div class="input-wrapper">
               <input
@@ -2137,20 +2722,32 @@
         });
 
         const isMarketo = mode === "marketo";
+        const isFirstSpirit = mode === "firstspirit";
+        const isBanner = mode === "banner";
+        document
+          .querySelector(".layout")
+          .classList.toggle("banner-layout", isBanner);
+        // Notes
         document.getElementById("marketoNotes").style.display = isMarketo
           ? ""
           : "none";
 
-        document.getElementById("firstSpiritNotes").style.display = isMarketo
-          ? "none"
-          : "";
-        // Toggle forms without moving or sharing their inputs.
-        marketoForm.style.display = isMarketo ? "" : "none";
-        firstSpiritPanel.hidden = isMarketo;
+        document.getElementById("firstSpiritNotes").style.display =
+          isFirstSpirit ? "" : "none";
 
-        // Keep each generator's result independent.
+        document.getElementById("bannerNotes").style.display = isBanner
+          ? ""
+          : "none";
+
+        // Forms
+        marketoForm.style.display = isMarketo ? "" : "none";
+        firstSpiritPanel.hidden = !isFirstSpirit;
+        document.getElementById("bannerPanel").hidden = !isBanner;
+
+        // Results remain independent
         const marketoResult = document.getElementById("result");
         const firstSpiritResult = document.getElementById("firstSpiritResult");
+        const bannerResult = document.getElementById("bannerResult");
 
         const hasMarketoResult =
           document.getElementById("resultCode").textContent.trim() !== "";
@@ -2160,25 +2757,54 @@
             .getElementById("firstSpiritResultCode")
             .textContent.trim() !== "";
 
+        const hasBannerResult =
+          document.getElementById("bannerOutputBody").children.length > 0;
+
         marketoResult.classList.toggle(
           "visible",
           isMarketo && hasMarketoResult,
         );
 
-        firstSpiritResult.hidden = isMarketo || !hasFirstSpiritResult;
-
+        firstSpiritResult.hidden = !isFirstSpirit || !hasFirstSpiritResult;
         firstSpiritResult.classList.toggle(
           "visible",
-          !isMarketo && hasFirstSpiritResult,
+          isFirstSpirit && hasFirstSpiritResult,
         );
 
-        const hasCurrentResult = isMarketo
-          ? hasMarketoResult
-          : hasFirstSpiritResult;
+        bannerResult.hidden = !isBanner || !hasBannerResult;
+        bannerResult.classList.toggle("visible", isBanner && hasBannerResult);
+
+        const hasCurrentResult =
+          (isMarketo && hasMarketoResult) ||
+          (isFirstSpirit && hasFirstSpiritResult) ||
+          (isBanner && hasBannerResult);
 
         document.getElementById("emptyResult").style.display = hasCurrentResult
           ? "none"
           : "flex";
+          // --------------------------------------------
+// SHOW COUNTRY LOOKUP ONLY IN MARKETO TAB
+// --------------------------------------------
+
+const marketoLookup = document.getElementById("marketoLookup");
+
+function updateLookupVisibility() {
+  const activeTab = document.querySelector(
+    ".generator-tab.active"
+  );
+
+  const isMarketo = activeTab?.dataset.mode === "marketo";
+
+  marketoLookup.hidden = !isMarketo;
+}
+
+// Update whenever switching tabs.
+document.querySelectorAll(".generator-tab").forEach((tab) => {
+  tab.addEventListener("click", updateLookupVisibility);
+});
+
+// Initial state.
+updateLookupVisibility();
       }
 
       // Tab events.
@@ -2445,7 +3071,976 @@
             document.getElementById("emptyResult").style.display = "flex";
           }
         });
+      // ============================================
+      // BANNER & GRAPHICS GENERATOR
+      // ============================================
 
+      const bannerVendorInput = document.getElementById("bannerVendorInput");
+      const bannerVendorsContainer = document.getElementById("bannerVendors");
+      const bannerVendorOptions = document.getElementById(
+        "bannerVendorOptions",
+      );
+
+      const bannerPositionSelect = document.getElementById("bannerPosition");
+      const bannerSizeSelect = document.getElementById("bannerSize");
+
+      let bannerSelectedVendors = [];
+
+      // --------------------------------------------
+      // BANNER VENDOR SELECTOR
+      // Reuse the existing shared vendor datalist.
+      // Maximum 4 vendors.
+      // --------------------------------------------
+
+      function getBannerVendorOptions() {
+        return [...document.querySelectorAll("#vendor-list option")].map(
+          (option) => option.value,
+        );
+      }
+
+      function renderBannerVendorPills() {
+        bannerVendorsContainer
+          .querySelectorAll(".banner-vendor-pill")
+          .forEach((pill) => pill.remove());
+
+        bannerSelectedVendors.forEach((vendor) => {
+          const pill = document.createElement("span");
+          pill.className = "banner-vendor-pill";
+
+          const label = document.createElement("span");
+          label.textContent = vendor;
+
+          const removeButton = document.createElement("button");
+          removeButton.type = "button";
+          removeButton.textContent = "×";
+          removeButton.setAttribute("aria-label", `Remove ${vendor}`);
+
+          removeButton.addEventListener("click", () => {
+            bannerSelectedVendors = bannerSelectedVendors.filter(
+              (item) => item !== vendor,
+            );
+
+            renderBannerVendorPills();
+            updateBannerVendorOptions(bannerVendorInput.value);
+            clearBannerError("Vendors");
+          });
+
+          pill.appendChild(label);
+          pill.appendChild(removeButton);
+
+          bannerVendorsContainer.insertBefore(pill, bannerVendorInput);
+        });
+
+        const atLimit = bannerSelectedVendors.length >= 4;
+
+        bannerVendorInput.disabled = atLimit;
+        bannerVendorInput.placeholder = atLimit
+          ? "Maximum 4 vendors selected"
+          : "Start typing to search vendors...";
+
+        if (atLimit) {
+          bannerVendorOptions.hidden = true;
+        }
+      }
+
+      function updateBannerVendorOptions(keyword = "") {
+        bannerVendorOptions.innerHTML = "";
+
+        if (bannerSelectedVendors.length >= 4) {
+          bannerVendorOptions.hidden = true;
+          return;
+        }
+
+        const search = keyword.trim().toLowerCase();
+
+        const filtered = getBannerVendorOptions()
+          .filter((vendor) => {
+            const matches = vendor.toLowerCase().includes(search);
+
+            const notSelected = !bannerSelectedVendors.some(
+              (selected) => selected.toLowerCase() === vendor.toLowerCase(),
+            );
+
+            return matches && notSelected;
+          })
+          .sort((a, b) => a.localeCompare(b));
+
+        if (!filtered.length) {
+          bannerVendorOptions.hidden = true;
+          return;
+        }
+
+        filtered.forEach((vendor) => {
+          const option = document.createElement("div");
+
+          option.className = "banner-vendor-option";
+          option.textContent = vendor;
+
+          option.addEventListener("mousedown", (event) => {
+            event.preventDefault();
+            addBannerVendor(vendor);
+          });
+
+          bannerVendorOptions.appendChild(option);
+        });
+
+        bannerVendorOptions.hidden = false;
+      }
+
+      function addBannerVendor(vendor) {
+        if (bannerSelectedVendors.length >= 4) return;
+
+        const alreadySelected = bannerSelectedVendors.some(
+          (item) => item.toLowerCase() === vendor.toLowerCase(),
+        );
+
+        if (alreadySelected) return;
+
+        bannerSelectedVendors.push(vendor);
+
+        bannerVendorInput.value = "";
+
+        renderBannerVendorPills();
+
+        // Close dropdown and remove focus from the input.
+        bannerVendorOptions.hidden = true;
+        bannerVendorOptions.innerHTML = "";
+        bannerVendorInput.blur();
+
+        clearBannerError("Vendors");
+      }
+
+      bannerVendorInput.addEventListener("input", () => {
+        updateBannerVendorOptions(bannerVendorInput.value);
+      });
+
+      bannerVendorInput.addEventListener("focus", () => {
+        updateBannerVendorOptions(bannerVendorInput.value);
+      });
+
+      document.addEventListener("click", (event) => {
+        if (
+          !bannerVendorsContainer.contains(event.target) &&
+          !bannerVendorOptions.contains(event.target)
+        ) {
+          bannerVendorOptions.hidden = true;
+        }
+      });
+
+      // --------------------------------------------
+      // BANNER POSITION -> SIZE MAPPING
+      // Original mapping from Banner Generator v2.0
+      // --------------------------------------------
+
+      const bannerToSizeMapping = {
+        "acmp-dashboard-banner": ["510x170", "1150x170", "1150x360"],
+        "email-banner": ["640x90", "620x180"],
+        "external-display-banner": ["160x600", "120x600", "300x250", "728x90"],
+        "shop-basket-banner": ["300x100"],
+        "shop-compare-banner": ["300x100"],
+        "shop-daily-news": ["510x170", "120x600"],
+        "shop-dashboard": ["510x170"],
+        "shop-dashboard-mega": ["1150x360"],
+        "shop-dashboard-super": ["1150x170", "1150x360"],
+        "shop-footer-banner": ["185x90"],
+        "shop-layer-banner": ["800x500"],
+        "shop-notepad-banner": ["300x100"],
+        "shop-order-confirmation-banner": ["510x400"],
+        "shop-popup-banner": ["960x500", "800x500"],
+        "shop-product-detail": ["920x90", "510x170"],
+        "social-banner": ["1200x628"],
+        "today-email-special-banner": ["620x300"],
+        "today-email-topbanner": ["670x620"],
+        "website-deals&discoveries-banner": ["510x170"],
+        "website-deals&discoveries-teaser-image": ["703x410"],
+        "website-deals&discoveries-hero-image": ["1260x523"],
+        "website-homepage-banner": ["1012x570", "920x90", "1920x575"],
+        "website-otherpage-banner": ["1012x570", "920x90", "1920x575"],
+      };
+      // --------------------------------------------
+      // BANNER MULTI POSITION + SIZE PICKER
+      // --------------------------------------------
+
+      const bannerMultiPositionSelect = document.getElementById(
+        "bannerMultiPositionSelect",
+      );
+
+      const bannerMultiSizeChoices = document.getElementById(
+        "bannerMultiSizeChoices",
+      );
+
+      const bannerMultiPicker = document.getElementById("bannerMultiPicker");
+
+      const bannerMultiSummary = document.getElementById("bannerMultiSummary");
+
+      const bannerMultiSelectedList = document.getElementById(
+        "bannerMultiSelectedList",
+      );
+
+      const BANNER_MULTI_STORAGE_KEY = "bannerMultiPositionSize_v2";
+
+      // Format: { position: [size1, size2] }
+      let bannerMultiSelection = {};
+
+      function saveBannerMultiSelection() {
+        localStorage.setItem(
+          BANNER_MULTI_STORAGE_KEY,
+          JSON.stringify(bannerMultiSelection),
+        );
+      }
+
+      function loadBannerMultiSelection() {
+        try {
+          const saved = JSON.parse(
+            localStorage.getItem(BANNER_MULTI_STORAGE_KEY) || "{}",
+          );
+
+          bannerMultiSelection = {};
+
+          Object.entries(saved).forEach(([position, sizes]) => {
+            if (!bannerToSizeMapping[position] || !Array.isArray(sizes)) {
+              return;
+            }
+
+            const validSizes = sizes.filter((size) =>
+              bannerToSizeMapping[position].includes(size),
+            );
+
+            if (validSizes.length) {
+              bannerMultiSelection[position] = [...new Set(validSizes)];
+            }
+          });
+        } catch {
+          bannerMultiSelection = {};
+        }
+      }
+
+      // Populate Position dropdown from existing mapping.
+      function initBannerMultiPositions() {
+        bannerMultiPositionSelect.innerHTML =
+          '<option value="">Please select a Banner Position</option>';
+
+        Object.keys(bannerToSizeMapping).forEach((position) => {
+          const option = document.createElement("option");
+
+          option.value = position;
+          option.textContent = position;
+
+          bannerMultiPositionSelect.appendChild(option);
+        });
+      }
+
+      // Render available sizes for selected Position.
+      function renderBannerMultiSizes() {
+        const position = bannerMultiPositionSelect.value;
+        const sizes = bannerToSizeMapping[position] || [];
+        const alreadyAdded = bannerMultiSelection[position] || [];
+
+        bannerMultiSizeChoices.innerHTML = "";
+
+        if (!position) {
+          bannerMultiSizeChoices.innerHTML = `
+      <div class="banner-multi-placeholder">
+        Please select a Banner Position first.
+      </div>
+    `;
+          return;
+        }
+
+        const availableSizes = sizes.filter(
+          (size) => !alreadyAdded.includes(size),
+        );
+
+        if (!availableSizes.length) {
+          bannerMultiSizeChoices.innerHTML = `
+      <div class="banner-multi-placeholder">
+        All sizes for this Position have already been added.
+      </div>
+    `;
+          return;
+        }
+
+        availableSizes.forEach((size) => {
+          const label = document.createElement("label");
+
+          label.className = "banner-multi-size-option";
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.value = size;
+
+          const text = document.createElement("span");
+          text.textContent = size;
+
+          label.appendChild(checkbox);
+          label.appendChild(text);
+
+          bannerMultiSizeChoices.appendChild(label);
+        });
+      }
+
+      function addBannerMultiSelection() {
+        const position = bannerMultiPositionSelect.value;
+
+        if (!position) {
+          alert("Please select a Banner Position.");
+          return;
+        }
+
+        const selectedSizes = [
+          ...bannerMultiSizeChoices.querySelectorAll(
+            'input[type="checkbox"]:checked',
+          ),
+        ].map((checkbox) => checkbox.value);
+
+        if (!selectedSizes.length) {
+          alert("Please select at least one size.");
+          return;
+        }
+
+        if (!bannerMultiSelection[position]) {
+          bannerMultiSelection[position] = [];
+        }
+
+        selectedSizes.forEach((size) => {
+          if (
+            bannerToSizeMapping[position].includes(size) &&
+            !bannerMultiSelection[position].includes(size)
+          ) {
+            bannerMultiSelection[position].push(size);
+          }
+        });
+
+        saveBannerMultiSelection();
+        renderBannerMultiSelectedList();
+
+        // Keep the picker open.
+        // Refresh available sizes for the current position.
+        renderBannerMultiSizes();
+      }
+
+      // Render selected Position + Size groups.
+      function renderBannerMultiSelectedList() {
+        bannerMultiSelectedList.innerHTML = "";
+
+        Object.entries(bannerMultiSelection).forEach(([position, sizes]) => {
+          if (!sizes.length) return;
+
+          const group = document.createElement("div");
+          group.className = "banner-multi-group";
+
+          const header = document.createElement("div");
+          header.className = "banner-multi-group-header";
+
+          const title = document.createElement("span");
+          title.textContent = position;
+
+          header.appendChild(title);
+
+          const sizeContainer = document.createElement("div");
+
+          sizes.forEach((size) => {
+            const pill = document.createElement("span");
+            pill.className = "banner-multi-size-pill";
+
+            const label = document.createElement("span");
+            label.textContent = size;
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.textContent = "×";
+            remove.setAttribute("aria-label", `Remove ${size}`);
+
+            remove.addEventListener("click", () => {
+              bannerMultiSelection[position] = bannerMultiSelection[
+                position
+              ].filter((item) => item !== size);
+
+              if (!bannerMultiSelection[position].length) {
+                delete bannerMultiSelection[position];
+              }
+
+              saveBannerMultiSelection();
+              renderBannerMultiSelectedList();
+            });
+
+            pill.appendChild(label);
+            pill.appendChild(remove);
+            sizeContainer.appendChild(pill);
+          });
+
+          group.appendChild(header);
+          group.appendChild(sizeContainer);
+
+          bannerMultiSelectedList.appendChild(group);
+        });
+
+        const hasSelection = Object.keys(bannerMultiSelection).length > 0;
+
+        bannerMultiSummary.hidden = !hasSelection;
+        bannerMultiPicker.hidden = false;
+      }
+
+      // Events
+      bannerMultiPositionSelect.addEventListener(
+        "change",
+        renderBannerMultiSizes,
+      );
+
+      document
+        .getElementById("addBannerSelection")
+        .addEventListener("click", addBannerMultiSelection);
+
+      // Initial setup
+      initBannerMultiPositions();
+      loadBannerMultiSelection();
+      renderBannerMultiSelectedList();
+      renderBannerMultiSizes();
+      function updateBannerSizeOptions() {
+        const selectedPosition = bannerPositionSelect.value;
+        const sizes = bannerToSizeMapping[selectedPosition] || [];
+
+        bannerSizeSelect.innerHTML = "";
+
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.textContent = sizes.length
+          ? "Please select a size"
+          : "Please select a Banner Position first";
+
+        bannerSizeSelect.appendChild(defaultOption);
+
+        sizes
+          .slice()
+          .sort((a, b) => a.localeCompare(b))
+          .forEach((size) => {
+            const option = document.createElement("option");
+            option.value = size;
+            option.textContent = size;
+            bannerSizeSelect.appendChild(option);
+          });
+
+        clearBannerError("Size");
+      }
+
+      bannerPositionSelect.addEventListener("change", updateBannerSizeOptions);
+      // --------------------------------------------
+      // BANNER SINGLE / MULTIPLE MODE
+      // --------------------------------------------
+
+      const bannerMultiMode = document.getElementById("bannerMultiMode");
+      const bannerMultiOptions = document.getElementById("bannerMultiOptions");
+
+      function updateBannerSelectionMode() {
+        const isMulti = bannerMultiMode.checked;
+
+        document.getElementById("bannerSinglePosition").hidden = isMulti;
+        document.getElementById("bannerSingleSize").hidden = isMulti;
+
+        bannerMultiOptions.hidden = !isMulti;
+
+        document.getElementById("bannerErrorPosition").textContent = "";
+        document.getElementById("bannerErrorSize").textContent = "";
+
+        const multiError = document.getElementById("bannerErrorMulti");
+        if (multiError) multiError.textContent = "";
+      }
+
+      bannerMultiMode.addEventListener("change", updateBannerSelectionMode);
+
+      updateBannerSelectionMode();
+      // --------------------------------------------
+      // BANNER CALENDAR WEEK
+      // --------------------------------------------
+
+      function getBannerCalendarWeek() {
+        const today = new Date();
+
+        const dayOfWeek = today.getDay() || 7;
+
+        today.setDate(today.getDate() + 4 - dayOfWeek);
+
+        const yearStart = new Date(today.getFullYear(), 0, 1);
+
+        const weekNumber = Math.ceil(((today - yearStart) / 86400000 + 1) / 7);
+
+        const year = today.getFullYear().toString().slice(-2);
+
+        return `${year}CW${String(weekNumber).padStart(2, "0")}`;
+      }
+
+      // Initialize Banner Calendar Week
+      document.getElementById("bannerCalendarWeek").value =
+        getBannerCalendarWeek();
+
+      // --------------------------------------------
+      // BANNER SALES ORG + LANGUAGE MATRIX
+      // Original matrix from Banner Generator v2.0
+      // --------------------------------------------
+
+      // --------------------------------------------
+      // BANNER COUNTRY & LANGUAGE MAPPING
+      // Based on the existing Marketo country logic
+      // --------------------------------------------
+
+      const BANNER_COUNTRIES = [
+        { org: "1010", code: "DE", name: "Germany" },
+        { org: "1550", code: "EN", name: "International" },
+        { org: "2000", code: "FR", name: "France" },
+        { org: "2200", code: "AT", name: "Austria" },
+        { org: "2320", code: "BE", name: "Belgium" },
+        { org: "2420", code: "NL", name: "Netherlands" },
+        { org: "2510", code: "UK", name: "United Kingdom" },
+        { org: "2610", code: "ES", name: "Spain" },
+        { org: "2640", code: "PT", name: "Portugal" },
+        { org: "2710", code: "IT", name: "Italy" },
+        { org: "2800", code: "DK", name: "Denmark" },
+        { org: "2900", code: "NO", name: "Norway" },
+        { org: "3100", code: "SE", name: "Sweden" },
+        { org: "5110", code: "EE", name: "Estonia" },
+        { org: "5210", code: "LV", name: "Latvia" },
+        { org: "5310", code: "LT", name: "Lithuania" },
+        { org: "5410", code: "PL", name: "Poland" },
+        { org: "5710", code: "FI", name: "Finland" },
+        { org: "5820", code: "SI", name: "Slovenia" },
+        { org: "5830", code: "HR", name: "Croatia" },
+        { org: "5840", code: "SK", name: "Slovakia" },
+        { org: "5845", code: "CZ", name: "Czech Republic" },
+        { org: "5850", code: "HU", name: "Hungary" },
+        { org: "5860", code: "RO", name: "Romania" },
+        { org: "5870", code: "BG", name: "Bulgaria" },
+        { org: "5881", code: "RS", name: "Serbia" },
+        { org: "5895", code: "ME", name: "Montenegro" },
+        { org: "6000", code: "EN", name: "International" },
+        { org: "6110", code: "CH", name: "Switzerland" },
+        { org: "7210", code: "UZ", name: "Uzbekistan" },
+        { org: "7220", code: "KZ", name: "Kazakhstan" },
+        { org: "7230", code: "AZ", name: "Azerbaijan" },
+      ];
+
+      const BANNER_LANGUAGE_MAP = {
+        DE: ["DE"],
+        EN: ["EN"],
+        FR: ["FR"],
+        AT: ["DE"],
+        BE: ["NL", "FR", "EN"],
+        NL: ["NL"],
+        UK: ["EN"],
+        ES: ["ES"],
+        PT: ["PT"],
+        IT: ["IT"],
+        DK: ["DA"],
+        NO: ["NO"],
+        SE: ["SV"],
+        EE: ["ET"],
+        LV: ["LV"],
+        LT: ["LT"],
+        PL: ["PL"],
+        FI: ["FI"],
+        SI: ["SL"],
+        HR: ["HR"],
+        SK: ["SK"],
+        CZ: ["CZ"],
+        HU: ["HU"],
+        RO: ["RO"],
+        BG: ["BG"],
+        RS: ["SR"],
+        ME: ["ME"],
+        CH: ["DE", "FR", "IT"],
+        UZ: ["UZ"],
+        KZ: ["KK", "RU"],
+        AZ: ["AZ"],
+      };
+
+      // Populate country dropdown
+      function initializeBannerCountries() {
+        const countrySelect = document.getElementById("bannerCountry");
+
+        countrySelect.innerHTML =
+          '<option value="">Please select a country</option>';
+
+        BANNER_COUNTRIES.forEach((country) => {
+          const option = document.createElement("option");
+
+          // Sales Org is used as the unique value.
+          // This distinguishes International 1550 from 6000.
+          option.value = country.org;
+          option.textContent = `${country.name} (${country.org})`;
+
+          option.dataset.countryCode = country.code;
+
+          countrySelect.appendChild(option);
+        });
+      }
+
+      // Update languages when country changes
+      function updateBannerLanguages() {
+        const countrySelect = document.getElementById("bannerCountry");
+        const languageSelect = document.getElementById("bannerLanguage");
+
+        const selectedCountry = BANNER_COUNTRIES.find(
+          (country) => country.org === countrySelect.value,
+        );
+
+        languageSelect.innerHTML = '<option value="">Please select</option>';
+
+        languageSelect.disabled = true;
+
+        if (!selectedCountry) return;
+
+        const languages = BANNER_LANGUAGE_MAP[selectedCountry.code] || [];
+
+        languages.forEach((language) => {
+          const option = document.createElement("option");
+
+          option.value = language;
+          option.textContent = language;
+
+          languageSelect.appendChild(option);
+        });
+
+        languageSelect.disabled = false;
+
+        // Automatically select if only one language is available
+        if (languages.length === 1) {
+          languageSelect.value = languages[0];
+        }
+      }
+
+      document
+        .getElementById("bannerCountry")
+        .addEventListener("change", () => {
+          updateBannerLanguages();
+
+          clearBannerError("Country");
+          clearBannerError("Language");
+        });
+
+      document
+        .getElementById("bannerLanguage")
+        .addEventListener("change", () => {
+          clearBannerError("Language");
+        });
+
+      // Initialize
+      initializeBannerCountries();
+
+      // --------------------------------------------
+      // BANNER VALIDATION
+      // --------------------------------------------
+
+      function clearBannerError(field) {
+        const element = document.getElementById(`bannerError${field}`);
+
+        if (element) {
+          element.textContent = "";
+        }
+      }
+
+      function validateBanner() {
+        let valid = true;
+
+        const requiredFields = [
+          {
+            id: "bannerCampaignName",
+            error: "CampaignName",
+            message: "Campaign name is required.",
+          },
+          {
+            id: "bannerCampaignID",
+            error: "CampaignID",
+            message: "Project ID / Project Number is required.",
+          },
+          {
+            id: "bannerCountry",
+            error: "Country",
+            message: "Please select a country.",
+          },
+          {
+            id: "bannerLanguage",
+            error: "Language",
+            message: "Please select a language.",
+          },
+        ];
+
+        if (!bannerMultiMode.checked) {
+          requiredFields.push(
+            {
+              id: "bannerPosition",
+              error: "Position",
+              message: "Please select a Banner Position.",
+            },
+            {
+              id: "bannerSize",
+              error: "Size",
+              message: "Please select a size.",
+            },
+          );
+        }
+
+        requiredFields.forEach((field) => {
+          const value = document.getElementById(field.id).value.trim();
+
+          if (!value) {
+            document.getElementById(`bannerError${field.error}`).textContent =
+              field.message;
+
+            valid = false;
+          } else {
+            clearBannerError(field.error);
+          }
+        });
+        if (bannerMultiMode.checked) {
+          const hasSelection = Object.entries(bannerMultiSelection).some(
+            ([position, sizes]) =>
+              (bannerToSizeMapping[position] || []).some(
+                (size) => Array.isArray(sizes) && sizes.includes(size),
+              ),
+          );
+
+          if (!hasSelection) {
+            document.getElementById("bannerErrorMulti").textContent =
+              "Please select at least one Position and Size.";
+
+            valid = false;
+          } else {
+            document.getElementById("bannerErrorMulti").textContent = "";
+          }
+        }
+        if (bannerSelectedVendors.length === 0) {
+          document.getElementById("bannerErrorVendors").textContent =
+            "Please select at least one vendor.";
+
+          valid = false;
+        } else {
+          clearBannerError("Vendors");
+        }
+
+        const calendarWeek = document
+          .getElementById("bannerCalendarWeek")
+          .value.trim();
+
+        if (!/^\d{2}CW\d{2}$/.test(calendarWeek)) {
+          document.getElementById("bannerErrorCalendarWeek").textContent =
+            "Calendar Week must use YYCWXX format.";
+
+          valid = false;
+        } else {
+          clearBannerError("CalendarWeek");
+        }
+
+        return valid;
+      }
+
+      // --------------------------------------------
+      // GENERATE BANNER NAMES
+      // --------------------------------------------
+
+      function generateBannerNames() {
+        if (!validateBanner()) return;
+
+        const selectedCountry = BANNER_COUNTRIES.find(
+          (country) =>
+            country.org === document.getElementById("bannerCountry").value,
+        );
+
+        if (!selectedCountry) return;
+
+        const language = document.getElementById("bannerLanguage").value;
+
+        const vendors = bannerSelectedVendors.join("&").toLowerCase();
+
+        const campaign = document
+          .getElementById("bannerCampaignName")
+          .value.trim()
+          .split(/\s+/)
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          .join("");
+
+        const campaignId = document
+          .getElementById("bannerCampaignID")
+          .value.trim();
+
+        const calendarWeek = document
+          .getElementById("bannerCalendarWeek")
+          .value.trim();
+
+        const isMulti = bannerMultiMode.checked;
+
+        // Build Position + Size combinations.
+        let combinations = [];
+
+        if (isMulti) {
+          Object.entries(bannerToSizeMapping).forEach(([position, sizes]) => {
+            const selectedSizes = bannerMultiSelection[position] || [];
+
+            sizes.forEach((size) => {
+              if (selectedSizes.includes(size)) {
+                combinations.push({ position, size });
+              }
+            });
+          });
+        } else {
+          combinations.push({
+            position: bannerPositionSelect.value,
+            size: bannerSizeSelect.value,
+          });
+        }
+
+        const tableBody = document.getElementById("bannerOutputBody");
+        tableBody.innerHTML = "";
+
+        combinations.forEach(({ position, size }) => {
+          const code =
+            `${selectedCountry.org}_${vendors}_${calendarWeek}_` +
+            `${language}${campaign}_${campaignId}_${position}_${size}`;
+
+          const row = document.createElement("tr");
+
+          row.insertCell().textContent = language;
+          row.insertCell().textContent = code;
+
+          // Every generated name gets its own Copy button.
+          const copyCell = row.insertCell();
+          copyCell.className = "banner-copy-cell";
+
+          const copyButton = document.createElement("button");
+          copyButton.type = "button";
+          copyButton.className = "banner-copy-row";
+          copyButton.textContent = "Copy";
+
+          copyButton.addEventListener("click", async () => {
+            await copyBannerText(code, copyButton, "Copy");
+          });
+
+          copyCell.appendChild(copyButton);
+
+          tableBody.appendChild(row);
+        });
+
+        // Country / Sales Org are intentionally not displayed
+        // as separate metadata in the Banner result.
+        document.getElementById("bannerResultMeta").textContent = "";
+
+        const result = document.getElementById("bannerResult");
+
+        result.hidden = false;
+        result.classList.add("visible");
+
+        document.getElementById("result").classList.remove("visible");
+
+        document.getElementById("firstSpiritResult").hidden = true;
+        document
+          .getElementById("firstSpiritResult")
+          .classList.remove("visible");
+
+        document.getElementById("emptyResult").style.display = "none";
+
+        // Show Copy column only in multiple mode.
+      }
+
+      // --------------------------------------------
+      // BANNER COPY HELPER
+      // --------------------------------------------
+
+      async function copyBannerText(text, button, originalLabel) {
+        try {
+          await navigator.clipboard.writeText(text);
+
+          button.textContent = "✓ Copied!";
+          button.style.background = "#198754";
+
+          setTimeout(() => {
+            button.textContent = originalLabel;
+            button.style.background = "";
+          }, 1800);
+        } catch (error) {
+          const textarea = document.createElement("textarea");
+
+          textarea.value = text;
+          document.body.appendChild(textarea);
+          textarea.select();
+
+          const copied = document.execCommand("copy");
+          textarea.remove();
+
+          if (copied) {
+            button.textContent = "✓ Copied!";
+
+            setTimeout(() => {
+              button.textContent = originalLabel;
+              button.style.background = "";
+            }, 1800);
+          } else {
+            alert("Unable to copy. Please copy the code manually.");
+          }
+        }
+      }
+
+      // Generate button
+      document
+        .getElementById("generateBanner")
+        .addEventListener("click", generateBannerNames);
+
+      // --------------------------------------------
+      // RESET BANNER ONLY
+      // --------------------------------------------
+
+      document.getElementById("resetBanner").addEventListener("click", () => {
+        bannerSelectedVendors = [];
+
+        bannerVendorInput.value = "";
+        bannerVendorInput.disabled = false;
+        bannerVendorInput.placeholder = "Start typing to search vendors...";
+
+        bannerVendorOptions.innerHTML = "";
+        bannerVendorOptions.hidden = true;
+
+        renderBannerVendorPills();
+
+        document.getElementById("bannerCampaignName").value = "";
+        document.getElementById("bannerCampaignID").value = "";
+
+        bannerPositionSelect.value = "";
+        updateBannerSizeOptions();
+
+        // Return to default single-selection mode.
+        // Keep saved multiple selections for future use.
+        bannerMultiMode.checked = false;
+        updateBannerSelectionMode();
+        document.getElementById("bannerCountry").value = "";
+
+        document.getElementById("bannerLanguage").innerHTML =
+          '<option value="">Select a country first</option>';
+
+        document.getElementById("bannerLanguage").disabled = true;
+        document.getElementById("bannerCalendarWeek").value =
+          getBannerCalendarWeek();
+
+        [
+          "Vendors",
+          "CampaignName",
+          "CampaignID",
+          "Position",
+          "Size",
+          "Country",
+          "Language",
+          "CalendarWeek",
+        ].forEach(clearBannerError);
+
+        document.getElementById("bannerOutputBody").innerHTML = "";
+        document.getElementById("bannerResultMeta").textContent = "";
+
+        const result = document.getElementById("bannerResult");
+
+        result.hidden = true;
+        result.classList.remove("visible");
+
+        document.getElementById("bannerErrorMulti").textContent = "";
+        if (activeGeneratorMode === "banner") {
+          document.getElementById("emptyResult").style.display = "flex";
+        }
+      });
       // ============================================
       // INITIALIZE GENERATOR
       // ============================================
